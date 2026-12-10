@@ -1,33 +1,27 @@
-# BUS 310 RideShare Final Project
+# BUS 310 · City rideshare revenue
 
-**Business question:** [Replace with your one business question]  
-**Segment:** [Replace with your exact segment definition]  
-**Live dashboard:** [Add your `streamlit.app` link here]
+**Houston collected $183,343 from completed trips.** Houston completed more trips than Los Angeles and earned more per trip than New York. This dashboard asks city operations managers where to test trip-volume or trip-mix initiatives.
 
-## How to re-run this project
+## Open the presentation
 
-1. Create and activate a Python 3.12 virtual environment:
-   ```bash
-   python -m venv .venv
-   # Windows PowerShell: .venv\Scripts\Activate.ps1
-   # Mac / Linux:        source .venv/bin/activate
-   ```
-2. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-3. Run the saved SQL queries in `queries/` against the course RideShare database (read-only).
-4. Run the analysis scripts in `analysis/` in order to reproduce your tests, models, and `data/` outputs.
-5. Launch the dashboard:
-   ```bash
-   streamlit run app.py
-   ```
+[Download the self-contained dashboard](https://github.com/euntaec123/bju-bus-310-template-repo/raw/refs/heads/presentation-dashboard/data/dashboard.html) and open the downloaded HTML file in a browser. All charts and evidence panels work offline. The source links require internet access.
 
-## Project layout
+To use Streamlit from this branch:
 
-- `queries/` — every SQL query you relied on (one `.sql` file each)
-- `analysis/` — Python scripts for statistical tests and models
-- `data/` — small result files read by the dashboard
-- `app.py` — Streamlit dashboard
-- `AGENTS.md` — standing instructions for your AI coding tool
-- `AI_DISCLOSURE.md` — AI tool used, prompt summary, and AI-built parts
+```sh
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+## Present in 3–5 minutes
+
+1. Open with Houston’s total and point to the city rankings.
+2. Compare Houston with LA on volume and with New York on revenue per trip.
+3. Explain the 60-day pilots, their comparison zones, and the need for cost data.
+4. For a longer visit, expand the trip-length evidence. Use the other expandable panels for questions on the gap calculation, uncertainty, or data quality.
+
+## Data and attribution
+
+This is a presentation adaptation of Connor Hairgrove’s [BUS 310 source analysis](https://github.com/connorace67/bju-bus-310-template-repo/blob/0f3a8acf24e1c88f407f1a613cd73f7bd83ac327/README.md), using the [saved aggregate results](https://github.com/connorace67/bju-bus-310-template-repo/blob/0f3a8acf24e1c88f407f1a613cd73f7bd83ac327/data/results.json) and [verification report](https://github.com/connorace67/bju-bus-310-template-repo/blob/0f3a8acf24e1c88f407f1a613cd73f7bd83ac327/data/verification.md). The board uses a fixed snapshot of those results. The source contains the SQL, statistical methods, and diagnostics.
+
+The revenue comparison covers 16,827 completed trips from January 2022 through June 2024, grouped by pickup city. Failed and refunded payments contribute zero dollars. OpenAI Codex helped prepare the revised layout, presentation text, and dashboard code for Euntaec Hong. This adaptation does not claim authorship of the underlying analysis.

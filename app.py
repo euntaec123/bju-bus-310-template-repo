@@ -1,6 +1,10 @@
-# Starter Streamlit dashboard placeholder.
-# Replace this file with your dashboard code that reads result files from data/.
-import streamlit as st
+"""Serve the self-contained BUS 310 board through Streamlit."""
+from pathlib import Path
 
-st.title("BUS 310 RideShare Project")
-st.write("Replace app.py with your dashboard once your analysis outputs are saved in data/.")
+import streamlit as st
+import streamlit.components.v1 as components
+
+
+st.set_page_config(page_title="Houston leads rideshare collections", layout="wide")
+dashboard = Path(__file__).resolve().parent / "data" / "dashboard.html"
+components.html(dashboard.read_text(encoding="utf-8"), height=1100, scrolling=True)
